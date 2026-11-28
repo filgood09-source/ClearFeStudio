@@ -41,46 +41,77 @@ function launchQuickPrototype(e) {
         window.location.href = 'showroom.html';
     }
 }
+function askLegalConsent(onConfirm) {
+    var overlay = document.getElementById('clearfe-consent-overlay');
+    if (!overlay) {
+        overlay = document.createElement('div');
+        overlay.id = 'clearfe-consent-overlay';
+        overlay.className = 'consent-overlay';
+        overlay.innerHTML =
+            '<div class="consent-modal" role="dialog" aria-modal="true">' +
+            '<h3>Подтверждение согласия</h3>' +
+            '<p>Перед отправкой подтвердите, что вы ознакомились и принимаете условия <a href="offer.html" target="_blank">Договора публичной оферты</a>, а также даёте согласие на обработку персональных данных в соответствии с <a href="privacy.html" target="_blank">Политикой конфиденциальности</a> (Закон РБ № 99-З).</p>' +
+            '<div class="consent-actions">' +
+            '<button type="button" class="btn btn-primary" id="consent-yes-btn">✓ Подтверждаю</button>' +
+            '<button type="button" class="btn btn-secondary" id="consent-no-btn">Нет, отмена</button>' +
+            '</div></div>';
+        document.body.appendChild(overlay);
+        overlay.addEventListener('click', function(ev) {
+            if (ev.target === overlay) overlay.classList.remove('open');
+        });
+    }
+    var yesBtn = document.getElementById('consent-yes-btn');
+    var noBtn = document.getElementById('consent-no-btn');
+    yesBtn.onclick = function() {
+        overlay.classList.remove('open');
+        onConfirm();
+    };
+    noBtn.onclick = function() {
+        overlay.classList.remove('open');
+    };
+    overlay.classList.add('open');
+}
 
 function openTelegramWithConsent(e) {
     if (e) e.preventDefault();
-    if (typeof ym === 'function') {
-        ym(YM_COUNTER_ID, 'reachGoal', 'tg_click');
-    }
+    askLegalConsent(function() {
+        if (typeof ym === 'function') {
+            ym(YM_COUNTER_ID, 'reachGoal', 'tg_click');
+        }
+        var nowMinsk = new Date().toLocaleString('ru-RU', { timeZone: 'Europe/Minsk' });
+        var niche = '';
+        var utm = '';
+        try {
+            niche = clientNicheFromUrl || sessionStorage.getItem('clearfe_niche') || '';
+            utm = sessionStorage.getItem('clearfe_utm') || '';
+        } catch (err) {}
 
-    var nowMinsk = new Date().toLocaleString('ru-RU', { timeZone: 'Europe/Minsk' });
-    var niche = '';
-    var utm = '';
-    try {
-        niche = clientNicheFromUrl || sessionStorage.getItem('clearfe_niche') || '';
-        utm = sessionStorage.getItem('clearfe_utm') || '';
-    } catch (err) {}
+        var clientMsg = 'Здравствуйте! Хочу обсудить разработку сайта.' +
+            (niche ? ' Ниша: ' + niche + '.' : '') +
+            '\n\nНажал(а) «Подтверждаю» и принимаю условия Договора публичной оферты и Политики конфиденциальности ClearFeStudio.';
 
-    var clientMsg = 'Здравствуйте! Хочу обсудить разработку сайта.' +
-        (niche ? ' Ниша: ' + niche + '.' : '') +
-        '\n\nПодтверждаю согласие с условиями Договора публичной оферты и Политики конфиденциальности ClearFeStudio.';
+        var proofLog = '🛡 ДОКАЗАТЕЛЬСТВО АКЦЕПТА (клиент нажал «Подтверждаю» в окне перед переходом в TG):\n' +
+            '- Время (Минск): ' + nowMinsk + '\n' +
+            '- Страница: ' + window.location.href +
+            (niche ? '\n- Ниша: ' + niche : '') +
+            (utm ? '\n- Источник (UTM): ' + utm : '');
 
-    var proofLog = '🛡 Фиксация перехода в Telegram (акцепт оферты и ПДн РБ):\n' +
-        '- Время (Минск): ' + nowMinsk + '\n' +
-        '- Страница: ' + window.location.href +
-        (niche ? '\n- Ниша: ' + niche : '') +
-        (utm ? '\n- Источник (UTM): ' + utm : '');
+        if (navigator.sendBeacon) {
+            navigator.sendBeacon(WORKER_URL, new Blob([JSON.stringify({ text: proofLog })], { type: 'application/json' }));
+        } else {
+            fetch(WORKER_URL, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ text: proofLog }),
+                keepalive: true
+            }).catch(function() {});
+        }
 
-    if (navigator.sendBeacon) {
-        var blob = new Blob([JSON.stringify({ text: proofLog })], { type: 'application/json' });
-        navigator.sendBeacon(WORKER_URL, blob);
-    } else {
-        fetch(WORKER_URL, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ text: proofLog }),
-            keepalive: true
-        }).catch(function() {});
-    }
-
-    var url = 'https://t' + '.me/travellereagle?text=' + encodeURIComponent(clientMsg);
-    window.open(url, '_blank', 'noopener,noreferrer');
+        var url = 'https://t' + '.me/travellereagle?text=' + encodeURIComponent(clientMsg);
+        window.open(url, '_blank', 'noopener,noreferrer');
+    });
 }
+
 
 function toggleMenu() {
     document.getElementById('nav-links').classList.toggle('open');
@@ -356,9 +387,7 @@ function sendToTelegram(e) {
     if (e) e.preventDefault();
 
     var honey = document.getElementById('hp-website');
-    if (honey && honey.value.trim() !== '') {
-        return;
-    }
+    if (honey && honey.value.trim() !== '') return;
 
     var contactInput = document.getElementById('client-contact');
     var contact = contactInput ? contactInput.value.trim() : '';
@@ -367,56 +396,59 @@ function sendToTelegram(e) {
         showContactError('Укажите номер телефона или @ник в Telegram, чтобы я мог отправить вам расчёт.');
         return;
     }
-
     if (!isValidContact(contact)) {
         showContactError('Некорректный контакт. Введите телефон (например, +375 (29) 123-45-67) или @ник в Telegram латиницей.');
         return;
     }
 
     var submitBtn = e && e.target ? e.target.querySelector('button[type="submit"]') : null;
-    var msg = document.getElementById('success-msg');
-    var tzText = buildTZText();
-    var clientConfirmText = tzText + '\n\nПодтверждаю согласие с условиями Договора публичной оферты и Политики конфиденциальности ClearFeStudio.';
-    var fallbackUrl = 'https://t' + '.me/travellereagle?text=' + encodeURIComponent(clientConfirmText);
 
-    if (submitBtn) {
-        submitBtn.disabled = true;
-        submitBtn.textContent = 'Отправка...';
-    }
+    askLegalConsent(function() {
+        var msg = document.getElementById('success-msg');
+        var tzText = buildTZText();
+        var clientConfirmText = tzText + '\n\nНажал(а) «Подтверждаю» и принимаю условия Договора публичной оферты и Политики конфиденциальности ClearFeStudio.';
+        var fallbackUrl = 'https://t' + '.me/travellereagle?text=' + encodeURIComponent(clientConfirmText);
 
-    fetch(WORKER_URL, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ text: tzText, website: honey ? honey.value : '' })
-    })
-    .then(function(res) { return res.json(); })
-    .then(function(data) {
-        if (data.ok) {
-            if (typeof ym === 'function') {
-                ym(YM_COUNTER_ID, 'reachGoal', 'lead_sent');
-            }
-            msg.style.display = 'block';
-            msg.innerHTML = '✓ Заявка отправлена, акцепт оферты и Политики ПДн зафиксирован! <a href="' + fallbackUrl + '" target="_blank" rel="noopener noreferrer" style="color: inherit; text-decoration: underline; font-weight: 700;">Открыть чат в Telegram с этим ТЗ →</a>';
-            if (submitBtn) {
-                submitBtn.textContent = '✓ Отправлено';
-                setTimeout(function() {
-                    submitBtn.disabled = false;
-                    submitBtn.textContent = 'Отправить в Telegram';
-                }, 8000);
-            }
-        } else {
-            throw new Error(data.tgError || data.error || 'TG API error');
-        }
-    })
-    .catch(function() {
-        msg.style.display = 'block';
-        msg.innerHTML = 'Не удалось отправить автоматически. <a href="' + fallbackUrl + '" target="_blank" rel="noopener noreferrer" style="color: inherit; text-decoration: underline;">Нажмите здесь, чтобы отправить ТЗ и подтверждение оферты в Telegram →</a>';
         if (submitBtn) {
-            submitBtn.disabled = false;
-            submitBtn.textContent = 'Отправить в Telegram';
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Отправка...';
         }
+
+        fetch(WORKER_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ text: tzText, website: honey ? honey.value : '' })
+        })
+        .then(function(res) { return res.json(); })
+        .then(function(data) {
+            if (data.ok) {
+                if (typeof ym === 'function') {
+                    ym(YM_COUNTER_ID, 'reachGoal', 'lead_sent');
+                }
+                msg.style.display = 'block';
+                msg.innerHTML = '✓ Заявка отправлена! Подтверждение оферты и Политики ПДн передано. <a href="' + fallbackUrl + '" target="_blank" rel="noopener noreferrer" style="color: inherit; text-decoration: underline; font-weight: 700;">Открыть чат в Telegram →</a>';
+                if (submitBtn) {
+                    submitBtn.textContent = '✓ Отправлено';
+                    setTimeout(function() {
+                        submitBtn.disabled = false;
+                        submitBtn.textContent = 'Отправить в Telegram';
+                    }, 8000);
+                }
+            } else {
+                throw new Error(data.tgError || data.error || 'TG API error');
+            }
+        })
+        .catch(function() {
+            msg.style.display = 'block';
+            msg.innerHTML = 'Не удалось отправить автоматически. <a href="' + fallbackUrl + '" target="_blank" rel="noopener noreferrer" style="color: inherit; text-decoration: underline;">Нажмите здесь, чтобы отправить ТЗ в Telegram →</a>';
+            if (submitBtn) {
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Отправить в Telegram';
+            }
+        });
     });
 }
+
 
 function formatBYN(num) {
     return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' BYN';

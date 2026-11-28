@@ -190,13 +190,39 @@ if (q) {
 }
 function openTelegramWithConsent(e) {
     if (e) e.preventDefault();
-    if (typeof ym === 'function') ym(114756114, 'reachGoal', 'tg_click');
-    var nowMinsk = new Date().toLocaleString('ru-RU', { timeZone: 'Europe/Minsk' });
-    var niche = document.getElementById('custom-brand') ? document.getElementById('custom-brand').value.trim() : '';
-    var clientMsg = 'Здравствуйте! Хочу обсудить разработку сайта.' + (niche ? ' Ниша: ' + niche + '.' : '') + '\n\nПодтверждаю согласие с условиями Договора публичной оферты и Политики конфиденциальности ClearFeStudio.';
-    var proofLog = '🛡 Фиксация перехода в Telegram из шоурума (акцепт оферты и ПДн РБ):\n- Время (Минск): ' + nowMinsk + '\n- Страница: ' + window.location.href + (niche ? '\n- Ниша: ' + niche : '');
-    if (navigator.sendBeacon) {
-        navigator.sendBeacon(WORKER_URL, new Blob([JSON.stringify({ text: proofLog })], { type: 'application/json' }));
+    var overlay = document.getElementById('clearfe-consent-overlay');
+    if (!overlay) {
+        overlay = document.createElement('div');
+        overlay.id = 'clearfe-consent-overlay';
+        overlay.className = 'consent-overlay';
+        overlay.innerHTML =
+            '<div class="consent-modal" role="dialog" aria-modal="true">' +
+            '<h3>Подтверждение согласия</h3>' +
+            '<p>Перед переходом подтвердите, что вы ознакомились и принимаете условия <a href="offer.html" target="_blank">Договора публичной оферты</a>, а также даёте согласие на обработку персональных данных в соответствии с <a href="privacy.html" target="_blank">Политикой конфиденциальности</a> (Закон РБ № 99-З).</p>' +
+            '<div class="consent-actions">' +
+            '<button type="button" class="btn btn-primary" id="consent-yes-btn">✓ Подтверждаю</button>' +
+            '<button type="button" class="btn btn-secondary" id="consent-no-btn">Нет, отмена</button>' +
+            '</div></div>';
+        document.body.appendChild(overlay);
+        overlay.addEventListener('click', function(ev) {
+            if (ev.target === overlay) overlay.classList.remove('open');
+        });
     }
-    window.open('https://t' + '.me/travellereagle?text=' + encodeURIComponent(clientMsg), '_blank', 'noopener,noreferrer');
+    document.getElementById('consent-yes-btn').onclick = function() {
+        overlay.classList.remove('open');
+        if (typeof ym === 'function') ym(114756114, 'reachGoal', 'tg_click');
+        var nowMinsk = new Date().toLocaleString('ru-RU', { timeZone: 'Europe/Minsk' });
+        var niche = document.getElementById('custom-brand') ? document.getElementById('custom-brand').value.trim() : '';
+        var clientMsg = 'Здравствуйте! Хочу обсудить разработку сайта.' + (niche ? ' Ниша: ' + niche + '.' : '') + '\n\nНажал(а) «Подтверждаю» и принимаю условия Договора публичной оферты и Политики конфиденциальности ClearFeStudio.';
+        var proofLog = '🛡 ДОКАЗАТЕЛЬСТВО АКЦЕПТА (шоурум, нажата кнопка «Подтверждаю»):\n- Время (Минск): ' + nowMinsk + '\n- Страница: ' + window.location.href + (niche ? '\n- Ниша: ' + niche : '');
+        if (navigator.sendBeacon) {
+            navigator.sendBeacon(WORKER_URL, new Blob([JSON.stringify({ text: proofLog })], { type: 'application/json' }));
+        }
+        window.open('https://t' + '.me/travellereagle?text=' + encodeURIComponent(clientMsg), '_blank', 'noopener,noreferrer');
+    };
+    document.getElementById('consent-no-btn').onclick = function() {
+        overlay.classList.remove('open');
+    };
+    overlay.classList.add('open');
 }
+
