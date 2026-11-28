@@ -1,23 +1,7 @@
 var WORKER_URL = 'https://clearfe-' + 'leads.filgood09.workers.dev';
+var YM_COUNTER_ID = 114756114;
 var clientNicheFromUrl = '';
 var autoAdvanceTimer = null;
-var YM_COUNTER_ID = 114756114;
-
-(function saveUtmParams() {
-    try {
-        var params = new URLSearchParams(window.location.search);
-        var keys = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'];
-        var found = [];
-        keys.forEach(function(k) {
-            var v = params.get(k);
-            if (v) found.push(k.replace('utm_', '') + '=' + v.trim().slice(0, 50));
-        });
-        if (found.length) {
-            sessionStorage.setItem('clearfe_utm', found.join(', '));
-        }
-    } catch (e) {}
-})();
-
 
 function escapeHtml(str) {
     return String(str || '')
@@ -27,12 +11,21 @@ function escapeHtml(str) {
         .replace(/"/g, '&quot;');
 }
 
-(function initUrlParams() {
+(function initUrlAndUtm() {
     try {
         var params = new URLSearchParams(window.location.search);
         var niche = params.get('niche') || sessionStorage.getItem('clearfe_niche');
         if (niche) {
             clientNicheFromUrl = niche.trim().slice(0, 70);
+        }
+        var keys = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'];
+        var found = [];
+        keys.forEach(function(k) {
+            var v = params.get(k);
+            if (v) found.push(k.replace('utm_', '') + '=' + v.trim().slice(0, 50));
+        });
+        if (found.length) {
+            sessionStorage.setItem('clearfe_utm', found.join(', '));
         }
     } catch (e) {}
 })();
@@ -47,6 +40,46 @@ function launchQuickPrototype(e) {
     } else {
         window.location.href = 'showroom.html';
     }
+}
+
+function openTelegramWithConsent(e) {
+    if (e) e.preventDefault();
+    if (typeof ym === 'function') {
+        ym(YM_COUNTER_ID, 'reachGoal', 'tg_click');
+    }
+
+    var nowMinsk = new Date().toLocaleString('ru-RU', { timeZone: 'Europe/Minsk' });
+    var niche = '';
+    var utm = '';
+    try {
+        niche = clientNicheFromUrl || sessionStorage.getItem('clearfe_niche') || '';
+        utm = sessionStorage.getItem('clearfe_utm') || '';
+    } catch (err) {}
+
+    var clientMsg = 'Здравствуйте! Хочу обсудить разработку сайта.' +
+        (niche ? ' Ниша: ' + niche + '.' : '') +
+        '\n\nПодтверждаю согласие с условиями Договора публичной оферты и Политики конфиденциальности ClearFeStudio.';
+
+    var proofLog = '🛡 Фиксация перехода в Telegram (акцепт оферты и ПДн РБ):\n' +
+        '- Время (Минск): ' + nowMinsk + '\n' +
+        '- Страница: ' + window.location.href +
+        (niche ? '\n- Ниша: ' + niche : '') +
+        (utm ? '\n- Источник (UTM): ' + utm : '');
+
+    if (navigator.sendBeacon) {
+        var blob = new Blob([JSON.stringify({ text: proofLog })], { type: 'application/json' });
+        navigator.sendBeacon(WORKER_URL, blob);
+    } else {
+        fetch(WORKER_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ text: proofLog }),
+            keepalive: true
+        }).catch(function() {});
+    }
+
+    var url = 'https://t' + '.me/travellereagle?text=' + encodeURIComponent(clientMsg);
+    window.open(url, '_blank', 'noopener,noreferrer');
 }
 
 function toggleMenu() {
@@ -189,6 +222,7 @@ function buildTZText() {
     document.querySelectorAll('.addon-item input:checked').forEach(function(cb) {
         addons.push(cb.getAttribute('data-name'));
     });
+
     var lines = ['Заявка с сайта ClearFeStudio:'];
     if (clientNicheFromUrl) {
         lines.push('- Ниша / проект: ' + clientNicheFromUrl);
@@ -205,10 +239,17 @@ function buildTZText() {
     if (note) {
         lines.push('- Контакт: ' + note);
     }
-        try {
+
+    try {
         var utmInfo = sessionStorage.getItem('clearfe_utm');
         if (utmInfo) lines.push('- Источник (UTM): ' + utmInfo);
     } catch (e) {}
+
+    var nowMinsk = new Date().toLocaleString('ru-RU', { timeZone: 'Europe/Minsk' });
+    lines.push('\n🛡 Доказательство акцепта (РБ):');
+    lines.push('- Статус: Согласие с Договором оферты и Политикой ПДн (Закон РБ №99-З) подтверждено');
+    lines.push('- Время (Минск): ' + nowMinsk);
+    lines.push('- Страница: ' + window.location.href);
 
     return lines.join('\n');
 }
@@ -335,7 +376,8 @@ function sendToTelegram(e) {
     var submitBtn = e && e.target ? e.target.querySelector('button[type="submit"]') : null;
     var msg = document.getElementById('success-msg');
     var tzText = buildTZText();
-var fallbackUrl = 'https://t' + '.me/travellereagle?text=' + encodeURIComponent(tzText);
+    var clientConfirmText = tzText + '\n\nПодтверждаю согласие с условиями Договора публичной оферты и Политики конфиденциальности ClearFeStudio.';
+    var fallbackUrl = 'https://t' + '.me/travellereagle?text=' + encodeURIComponent(clientConfirmText);
 
     if (submitBtn) {
         submitBtn.disabled = true;
@@ -351,29 +393,27 @@ var fallbackUrl = 'https://t' + '.me/travellereagle?text=' + encodeURIComponent(
     .then(function(data) {
         if (data.ok) {
             if (typeof ym === 'function') {
-    ym(114756114, 'reachGoal', 'lead_sent');
-}
-
-
+                ym(YM_COUNTER_ID, 'reachGoal', 'lead_sent');
+            }
             msg.style.display = 'block';
-            msg.innerHTML = '✓ Заявка и ТЗ успешно отправлены! Я свяжусь с вами в ближайшее время.';
+            msg.innerHTML = '✓ Заявка отправлена, акцепт оферты и Политики ПДн зафиксирован! <a href="' + fallbackUrl + '" target="_blank" rel="noopener noreferrer" style="color: inherit; text-decoration: underline; font-weight: 700;">Открыть чат в Telegram с этим ТЗ →</a>';
             if (submitBtn) {
                 submitBtn.textContent = '✓ Отправлено';
                 setTimeout(function() {
                     submitBtn.disabled = false;
-                    submitBtn.textContent = 'Отправить ТЗ в Telegram';
+                    submitBtn.textContent = 'Отправить в Telegram';
                 }, 8000);
             }
         } else {
-            throw new Error('TG API error');
+            throw new Error(data.tgError || data.error || 'TG API error');
         }
     })
     .catch(function() {
         msg.style.display = 'block';
-        msg.innerHTML = 'Не удалось отправить автоматически. <a href="' + fallbackUrl + '" target="_blank" rel="noopener noreferrer" style="color: inherit; text-decoration: underline;">Нажмите здесь, чтобы отправить ТЗ в Telegram в 1 клик</a>.';
+        msg.innerHTML = 'Не удалось отправить автоматически. <a href="' + fallbackUrl + '" target="_blank" rel="noopener noreferrer" style="color: inherit; text-decoration: underline;">Нажмите здесь, чтобы отправить ТЗ и подтверждение оферты в Telegram →</a>';
         if (submitBtn) {
             submitBtn.disabled = false;
-            submitBtn.textContent = 'Отправить ТЗ в Telegram';
+            submitBtn.textContent = 'Отправить в Telegram';
         }
     });
 }

@@ -178,7 +178,7 @@
 <button type="submit" class="btn btn-primary">Отправить в Telegram</button>
 <button type="button" class="btn btn-secondary" id="copy-btn" onclick="copyTZ()">Скопировать ТЗ</button>
 </form>
-<div style="font-size:0.78rem;color:var(--muted);margin-top:8px;">Отправляя заявку, вы принимаете условия <a href="offer.html" style="color:#60a5fa;">Договора оферты</a> и <a href="privacy.html" style="color:#60a5fa;">Политики конфиденциальности</a>.</div>
+<div style="font-size:0.78rem;color:var(--muted);margin-top:8px;">Нажимая «Отправить в Telegram», вы совершаете акцепт <a href="offer.html" style="color:#60a5fa;">Договора публичной оферты</a> и даёте согласие на обработку персональных данных согласно <a href="privacy.html" style="color:#60a5fa;">Политике конфиденциальности</a>.</div>
 <div id="contact-error" style="display:none;margin-top:10px;color:#f87171;font-size:0.88rem;"></div>
 <div class="success-msg" id="success-msg"></div>
 <div style="margin-top:14px;"><button type="button" class="tab-btn" onclick="restartQuiz()">← Пройти заново</button></div>
@@ -198,13 +198,13 @@
 </section>
 </main>
 
-<a href="#" onclick="if(typeof ym==='function')ym(114756114,'reachGoal','tg_click');window.open('https://t'+'.me/travellereagle','_blank','noopener,noreferrer');return false;" class="float-tg">Написать в Telegram</a>
+<a href="#" onclick="openTelegramWithConsent(event)" class="float-tg">Написать в Telegram</a>
 <footer>
 <div class="container">
 <div style="margin-bottom:6px;color:var(--text);font-weight:600;">ClearFeStudio — Сайты под ключ в Минске и РБ</div>
 <div>Оплата в BYN (НПД) • <a href="offer.html" style="color:#60a5fa;">Договор оферты</a> • <a href="privacy.html" style="color:#60a5fa;">Политика конфиденциальности</a> • © 2026 ClearFeStudio</div>
 </div>
 </footer>
-<script src="app.js?v=12"></script>
+<script src="app.js?v=15"></script>
 </body>
 </html>
