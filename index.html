@@ -1,7 +1,21 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta charset="UTF-8">
+<!-- Yandex.Metrika counter -->
+<script type="text/javascript">
+    (function(m,e,t,r,i,k,a){
+        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+        m[i].l=1*new Date();
+        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+    })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=114756114', 'ym');
+
+    ym(114756114, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/114756114" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+<!-- /Yandex.Metrika counter -->
+
+    <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title>ClearFeStudio — Сайты под ключ в Минске</title>
 <link rel="stylesheet" href="style.css?v=12">
@@ -164,7 +178,7 @@
 <button type="submit" class="btn btn-primary">Отправить в Telegram</button>
 <button type="button" class="btn btn-secondary" id="copy-btn" onclick="copyTZ()">Скопировать ТЗ</button>
 </form>
-<div style="font-size:0.78rem;color:var(--muted);margin-top:8px;">Отправляя заявку, вы соглашаетесь с <a href="offer.html" style="color:#60a5fa;">Договором публичной оферты</a>.</div>
+<div style="font-size:0.78rem;color:var(--muted);margin-top:8px;">Отправляя заявку, вы принимаете условия <a href="offer.html" style="color:#60a5fa;">Договора оферты</a> и <a href="privacy.html" style="color:#60a5fa;">Политики конфиденциальности</a>.</div>
 <div id="contact-error" style="display:none;margin-top:10px;color:#f87171;font-size:0.88rem;"></div>
 <div class="success-msg" id="success-msg"></div>
 <div style="margin-top:14px;"><button type="button" class="tab-btn" onclick="restartQuiz()">← Пройти заново</button></div>
@@ -184,11 +198,11 @@
 </section>
 </main>
 
-<a href="#" onclick="window.open('https://t.' + 'me/travellereagle', '_blank'); return false;" class="float-tg">Написать в Telegram</a>
+<a href="https://t.me" target="_blank" rel="noopener noreferrer" onclick="if(typeof ym==='function')ym(114756114,'reachGoal','tg_click')" class="float-tg">Написать в Telegram</a>
 <footer>
 <div class="container">
 <div style="margin-bottom:6px;color:var(--text);font-weight:600;">ClearFeStudio — Сайты под ключ в Минске и РБ</div>
-<div>Оплата в BYN (НПД) • <a href="offer.html" style="color:#60a5fa;font-weight:600;">Договор публичной оферты</a> • © 2026 ClearFeStudio</div>
+<div>Оплата в BYN (НПД) • <a href="offer.html" style="color:#60a5fa;">Договор оферты</a> • <a href="privacy.html" style="color:#60a5fa;">Политика конфиденциальности</a> • © 2026 ClearFeStudio</div>
 </div>
 </footer>
 <script src="app.js?v=12"></script>

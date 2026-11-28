@@ -1,6 +1,23 @@
 var WORKER_URL = 'https://clearfe-' + 'leads.filgood09.workers.dev';
 var clientNicheFromUrl = '';
 var autoAdvanceTimer = null;
+var YM_COUNTER_ID = 114756114;
+
+(function saveUtmParams() {
+    try {
+        var params = new URLSearchParams(window.location.search);
+        var keys = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'];
+        var found = [];
+        keys.forEach(function(k) {
+            var v = params.get(k);
+            if (v) found.push(k.replace('utm_', '') + '=' + v.trim().slice(0, 50));
+        });
+        if (found.length) {
+            sessionStorage.setItem('clearfe_utm', found.join(', '));
+        }
+    } catch (e) {}
+})();
+
 
 function escapeHtml(str) {
     return String(str || '')
@@ -188,6 +205,11 @@ function buildTZText() {
     if (note) {
         lines.push('- Контакт: ' + note);
     }
+        try {
+        var utmInfo = sessionStorage.getItem('clearfe_utm');
+        if (utmInfo) lines.push('- Источник (UTM): ' + utmInfo);
+    } catch (e) {}
+
     return lines.join('\n');
 }
 
@@ -328,6 +350,11 @@ function sendToTelegram(e) {
     .then(function(res) { return res.json(); })
     .then(function(data) {
         if (data.ok) {
+            if (typeof ym === 'function') {
+    ym(114756114, 'reachGoal', 'lead_sent');
+}
+
+
             msg.style.display = 'block';
             msg.innerHTML = '✓ Заявка и ТЗ успешно отправлены! Я свяжусь с вами в ближайшее время.';
             if (submitBtn) {
