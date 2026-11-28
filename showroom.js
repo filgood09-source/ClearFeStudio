@@ -188,3 +188,15 @@ if (q) {
     document.getElementById('custom-brand').value = q;
     generateWithAI();
 }
+function openTelegramWithConsent(e) {
+    if (e) e.preventDefault();
+    if (typeof ym === 'function') ym(114756114, 'reachGoal', 'tg_click');
+    var nowMinsk = new Date().toLocaleString('ru-RU', { timeZone: 'Europe/Minsk' });
+    var niche = document.getElementById('custom-brand') ? document.getElementById('custom-brand').value.trim() : '';
+    var clientMsg = 'Здравствуйте! Хочу обсудить разработку сайта.' + (niche ? ' Ниша: ' + niche + '.' : '') + '\n\nПодтверждаю согласие с условиями Договора публичной оферты и Политики конфиденциальности ClearFeStudio.';
+    var proofLog = '🛡 Фиксация перехода в Telegram из шоурума (акцепт оферты и ПДн РБ):\n- Время (Минск): ' + nowMinsk + '\n- Страница: ' + window.location.href + (niche ? '\n- Ниша: ' + niche : '');
+    if (navigator.sendBeacon) {
+        navigator.sendBeacon(WORKER_URL, new Blob([JSON.stringify({ text: proofLog })], { type: 'application/json' }));
+    }
+    window.open('https://t' + '.me/travellereagle?text=' + encodeURIComponent(clientMsg), '_blank', 'noopener,noreferrer');
+}
