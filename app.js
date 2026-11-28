@@ -335,7 +335,7 @@ function sendToTelegram(e) {
     var submitBtn = e && e.target ? e.target.querySelector('button[type="submit"]') : null;
     var msg = document.getElementById('success-msg');
     var tzText = buildTZText();
-    var fallbackUrl = 'https://t.' + 'me/travellereagle?text=' + encodeURIComponent(tzText);
+var fallbackUrl = 'https://t' + '.me/travellereagle?text=' + encodeURIComponent(tzText);
 
     if (submitBtn) {
         submitBtn.disabled = true;
