@@ -1,45 +1,39 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-   <!-- Yandex.Metrika counter -->
-<script type="text/javascript">
-    (function(m,e,t,r,i,k,a){
-        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
-        m[i].l=1*new Date();
-        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
-        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
-    })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=114756114', 'ym');
-
-    ym(114756114, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
-</script>
-<noscript><div><img src="https://mc.yandex.ru/watch/114756114" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
-<!-- /Yandex.Metrika counter -->
-
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="format-detection" content="telephone=no">
     <title>AI-конструктор прототипа сайта — ClearFeStudio</title>
-    <link rel="stylesheet" href="style.css?v=13">
+    <link rel="stylesheet" href="style.css?v=14">
     <style>
-        .site-viewport { max-height: 640px; overflow-y: auto; scroll-behavior: smooth; transition: background 0.35s ease, color 0.35s ease; }
+        .site-viewport { max-height: 660px; overflow-y: auto; scroll-behavior: smooth; transition: background 0.35s ease, color 0.35s ease; }
         .site-header { display: flex; justify-content: space-between; align-items: center; padding: 14px 24px; border-bottom: 1px solid rgba(128,128,128,0.18); flex-wrap: wrap; gap: 10px; }
-        .site-nav-links { display: flex; gap: 16px; font-size: 0.82rem; opacity: 0.85; }
-        .site-hero { display: grid; grid-template-columns: 1.3fr 0.7fr; gap: 20px; align-items: center; padding: 32px 24px; }
+        .site-nav-links { display: flex; gap: 6px; flex-wrap: wrap; }
+        .sim-nav-btn { background: transparent; border: none; color: inherit; opacity: 0.72; padding: 6px 11px; border-radius: 8px; font-size: 0.83rem; font-weight: 600; cursor: pointer; transition: 0.2s; }
+        .sim-nav-btn:hover { opacity: 1; background: rgba(128,128,128,0.14); }
+        .sim-nav-btn.active { opacity: 1; background: rgba(59,130,246,0.22); outline: 1px solid rgba(96,165,250,0.45); }
+        .sim-page { display: none; }
+        .sim-page.active { display: block; }
+        .site-hero { display: grid; grid-template-columns: 1.3fr 0.7fr; gap: 20px; align-items: center; padding: 30px 24px; }
         .site-visual-card { padding: 20px; border-radius: 16px; border: 1px solid rgba(128,128,128,0.2); text-align: center; transition: background 0.35s ease; }
-        .site-emoji { font-size: 2.8rem; margin-bottom: 10px; display: block; }
+        .site-emoji { font-size: 2.8rem; margin-bottom: 10px; display: block; line-height: 1.1; }
         .site-stat-pill { padding: 8px 12px; border-radius: 10px; background: rgba(128,128,128,0.14); font-size: 0.82rem; font-weight: 700; margin-top: 8px; }
         .site-section { padding: 24px; border-top: 1px solid rgba(128,128,128,0.15); }
-        .site-sec-title { font-size: 1.15rem; font-weight: 800; margin-bottom: 14px; }
-        .site-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; }
-        .site-step-item { padding: 12px; border-radius: 10px; border: 1px solid rgba(128,128,128,0.18); font-size: 0.85rem; }
+        .site-sec-title { font-size: 1.18rem; font-weight: 800; margin-bottom: 14px; }
+        .site-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; }
+        .site-step-item { padding: 14px; border-radius: 12px; border: 1px solid rgba(128,128,128,0.18); font-size: 0.86rem; }
         .site-form-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
-        .site-form-bar input { flex: 1; min-width: 160px; padding: 10px 12px; border-radius: 8px; border: 1px solid rgba(128,128,128,0.3); background: rgba(255,255,255,0.08); color: inherit; font-size: 0.88rem; }
+        .site-form-bar input, .site-form-bar select { flex: 1; min-width: 160px; padding: 10px 12px; border-radius: 8px; border: 1px solid rgba(128,128,128,0.3); background: rgba(255,255,255,0.08); color: inherit; font-size: 0.88rem; }
         .ai-status-pill { display: none; font-size: 0.84rem; color: #34d399; background: rgba(16,185,129,0.12); border: 1px solid rgba(16,185,129,0.3); padding: 6px 14px; border-radius: 99px; margin-bottom: 12px; }
         .mockup-footer-cta { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-top: 14px; padding: 14px 18px; border-radius: 14px; background: rgba(59,130,246,0.08); border: 1px solid rgba(59,130,246,0.22); }
-        .mockup-window.mobile-mode .site-nav-links { display: none; }
         .mockup-window.mobile-mode .site-hero { grid-template-columns: 1fr; padding: 20px 16px; }
-        @media (max-width: 680px) { .site-hero { grid-template-columns: 1fr; padding: 22px 16px; } .site-nav-links { display: none; } }
+        @media (max-width: 680px) { .site-hero { grid-template-columns: 1fr; padding: 22px 16px; } }
     </style>
+    <script type="text/javascript">
+        (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();for(var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r){return;}}k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})(window,document,'script','https://yandex.ru');
+        ym(114756114,'init',{ssr:true,webvisor:true,clickmap:true,ecommerce:"dataLayer",referrer:document.referrer,url:location.href,accurateTrackBounce:true,trackLinks:true});
+    </script>
 </head>
 <body>
     <header>
@@ -54,9 +48,9 @@
     <main class="container">
         <section class="section" style="border-top:none;padding-top:32px;">
             <div class="section-header">
-                <div class="badge" style="margin-bottom:10px;">AI-конструктор прототипов</div>
-                <h2>Соберите прототип сайта под свою нишу за 5 секунд</h2>
-                <p>Впишите сферу бизнеса — нейросеть создаст уникальную структуру, офферы, меню и цены в BYN</p>
+                <div class="badge" style="margin-bottom:10px;">AI-конструктор многостраничных сайтов</div>
+                <h2>Соберите рабочий прототип сайта за 5 секунд</h2>
+                <p>Впишите нишу — нейросеть создаст 4 кликабельные страницы (Главная, Услуги, Этапы, Контакты) с ценами в BYN</p>
             </div>
             <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin-bottom:14px;">
                 <input type="text" class="input-field" id="custom-brand" maxlength="70" oninput="updateLiveHeader()" onkeydown="if(event.key==='Enter') generateWithAI()" placeholder="Ваша ниша (например, Турагентство)">
@@ -66,7 +60,7 @@
             <div class="showroom-controls">
                 <div style="font-size:0.88rem;color:var(--muted);display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
                     <span>Примеры:</span>
-                    <button type="button" class="tab-btn" style="padding:4px 10px;font-size:0.8rem;" onclick="runExample('Турагентство горящих туров', 'Минск • Вылеты из Минска и Москвы')">Турагент</button>
+                    <button type="button" class="tab-btn" style="padding:4px 10px;font-size:0.8rem;" onclick="runExample('Турагентство горящих туров', 'Минск • Вылеты из Минска')">Турагент</button>
                     <button type="button" class="tab-btn" style="padding:4px 10px;font-size:0.8rem;" onclick="runExample('Детейлинг-студия и полировка', 'Минск • +375 (29) 777-11-22')">Детейлинг</button>
                     <button type="button" class="tab-btn" style="padding:4px 10px;font-size:0.8rem;" onclick="runExample('Ремонт квартир под ключ', 'Минск и область')">Ремонт</button>
                     <button type="button" class="tab-btn" style="padding:4px 10px;font-size:0.8rem;" onclick="runExample('Частный шеф-повар на банкет', 'Минск • Выезд на дом')">Шеф-повар</button>
@@ -91,53 +85,90 @@
                 </div>
                 <div class="site-viewport" id="mockup-body" style="background:#0f172a;color:#f8fafc;">
                     <div class="site-header">
-                        <span class="demo-logo" id="demo-logo">Ваш Бизнес</span>
-                        <div class="site-nav-links" id="site-nav-links"><span>Услуги</span><span>Этапы</span><span>Отзывы</span><span>Контакты</span></div>
+                        <span class="demo-logo" id="demo-logo" style="cursor:pointer;" onclick="switchSimPage('home')">Ваш Бизнес</span>
+                        <div class="site-nav-links" id="site-nav-links">
+                            <button type="button" class="sim-nav-btn active" data-page="home" onclick="switchSimPage('home')">Главная</button>
+                            <button type="button" class="sim-nav-btn" data-page="services" onclick="switchSimPage('services')">Услуги и цены</button>
+                            <button type="button" class="sim-nav-btn" data-page="process" onclick="switchSimPage('process')">Этапы и FAQ</button>
+                            <button type="button" class="sim-nav-btn" data-page="contacts" onclick="switchSimPage('contacts')">Контакты</button>
+                        </div>
                         <span class="demo-phone" id="demo-phone">Минск • +375 (29) 000-00-00</span>
                     </div>
-                    <div class="site-hero">
-                        <div>
-                            <div class="mockup-tag" id="mockup-tag">Работаем по Минску и РБ</div>
-                            <h3 class="mockup-title" id="mockup-title">Ваш Бизнес — расчёт за 15 минут и гарантия по договору</h3>
-                            <p class="mockup-desc" id="mockup-desc">Впишите вашу нишу сверху и нажмите «Сгенерировать сайт с ИИ».</p>
-                            <a href="#demo-form-sec" class="mockup-cta" id="mockup-cta" style="background:#3b82f6;color:#fff;text-decoration:none;display:inline-block;">Оставить заявку</a>
+
+                    <div class="sim-page active" id="sim-page-home">
+                        <div class="site-hero">
+                            <div>
+                                <div class="mockup-tag" id="mockup-tag">Работаем по Минску и РБ</div>
+                                <h3 class="mockup-title" id="mockup-title">Ваш Бизнес — расчёт за 15 минут и гарантия по договору</h3>
+                                <p class="mockup-desc" id="mockup-desc">Впишите нишу сверху и нажмите «Сгенерировать сайт с ИИ» — вы сможете переключать все 4 страницы сайта прямо в этом окне.</p>
+                                <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                                    <button type="button" class="mockup-cta" id="mockup-cta" style="background:#3b82f6;color:#fff;" onclick="switchSimPage('contacts')">Оставить заявку</button>
+                                    <button type="button" class="sim-nav-btn" style="border:1px solid rgba(128,128,128,0.35);opacity:1;padding:11px 16px;" onclick="switchSimPage('services')">Смотреть все цены →</button>
+                                </div>
+                            </div>
+                            <div class="site-visual-card" id="site-visual-card" style="background:#1e293b;">
+                                <span class="site-emoji" id="site-emoji">⚡</span>
+                                <div style="font-weight:800;font-size:0.95rem;">Преимущества</div>
+                                <div class="site-stat-pill" id="site-stat1">✓ Выезд в день обращения</div>
+                                <div class="site-stat-pill" id="site-stat2">✓ Фиксированная смета в BYN</div>
+                            </div>
                         </div>
-                        <div class="site-visual-card" id="site-visual-card" style="background:#1e293b;">
-                            <span class="site-emoji" id="site-emoji">⚡</span>
-                            <div style="font-weight:800;font-size:0.95rem;" id="site-card-title">Факты в цифрах</div>
-                            <div class="site-stat-pill" id="site-stat1">✓ Выезд в день обращения</div>
-                            <div class="site-stat-pill" id="site-stat2">✓ Фиксированная смета в BYN</div>
+                        <div class="site-section">
+                            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+                                <div class="site-sec-title" style="margin-bottom:0;">Популярные услуги</div>
+                                <button type="button" class="sim-nav-btn" style="opacity:1;text-decoration:underline;" onclick="switchSimPage('services')">Весь прайс-лист (4) →</button>
+                            </div>
+                            <div class="demo-services" id="demo-services-home">
+                                <div class="demo-srv-card"><div class="demo-srv-name">Консультация</div><div style="font-size:0.8rem;opacity:0.75;margin-bottom:6px;">Разбор задачи</div><div class="demo-srv-price">0 BYN</div></div>
+                                <div class="demo-srv-card"><div class="demo-srv-name">Базовый пакет</div><div style="font-size:0.8rem;opacity:0.75;margin-bottom:6px;">Оптимальный выбор</div><div class="demo-srv-price">от 120 BYN</div></div>
+                                <div class="demo-srv-card"><div class="demo-srv-name">Расширенный</div><div style="font-size:0.8rem;opacity:0.75;margin-bottom:6px;">Максимум результата</div><div class="demo-srv-price">от 250 BYN</div></div>
+                            </div>
                         </div>
                     </div>
-                    <div class="site-section">
-                        <div class="site-sec-title">Популярные услуги и стоимость</div>
-                        <div class="demo-services" id="demo-services">
-                            <div class="demo-srv-card"><div class="demo-srv-name">Консультация</div><div style="font-size:0.8rem;opacity:0.75;margin-bottom:6px;">Разбор задачи</div><div class="demo-srv-price">0 BYN</div></div>
-                            <div class="demo-srv-card"><div class="demo-srv-name">Базовый пакет</div><div style="font-size:0.8rem;opacity:0.75;margin-bottom:6px;">Оптимальный выбор</div><div class="demo-srv-price">от 120 BYN</div></div>
-                            <div class="demo-srv-card"><div class="demo-srv-name">Расширенный</div><div style="font-size:0.8rem;opacity:0.75;margin-bottom:6px;">Максимум результата</div><div class="demo-srv-price">от 250 BYN</div></div>
+
+                    <div class="sim-page" id="sim-page-services">
+                        <div class="site-section" style="border-top:none;">
+                            <div class="mockup-tag">Страница 2 из 4 • Прайс-лист</div>
+                            <div class="site-sec-title" style="font-size:1.35rem;">Услуги и стоимость в BYN</div>
+                            <p style="font-size:0.88rem;opacity:0.8;margin-bottom:16px;">Нажмите «Выбрать», чтобы сразу оформить заявку на нужный тариф.</p>
+                            <div class="demo-services" id="demo-services-full"></div>
                         </div>
                     </div>
-                    <div class="site-section">
-                        <div class="site-sec-title">Как проходит работа</div>
-                        <div class="site-steps" id="site-steps">
-                            <div class="site-step-item"><strong>Шаг 1</strong><br><span style="opacity:0.85;">Оставляете заявку за 15 сек</span></div>
-                            <div class="site-step-item"><strong>Шаг 2</strong><br><span style="opacity:0.85;">Фиксируем смету в BYN</span></div>
-                            <div class="site-step-item"><strong>Шаг 3</strong><br><span style="opacity:0.85;">Получаете результат в срок</span></div>
+
+                    <div class="sim-page" id="sim-page-process">
+                        <div class="site-section" style="border-top:none;">
+                            <div class="mockup-tag">Страница 3 из 4 • Порядок работы</div>
+                            <div class="site-sec-title" style="font-size:1.35rem;">Как мы работаем и ответы на вопросы</div>
+                            <div class="site-steps" id="site-steps" style="margin-bottom:20px;">
+                                <div class="site-step-item"><strong>Шаг 1</strong><br><span style="opacity:0.85;">Оставляете заявку за 15 сек</span></div>
+                                <div class="site-step-item"><strong>Шаг 2</strong><br><span style="opacity:0.85;">Фиксируем смету в BYN</span></div>
+                                <div class="site-step-item"><strong>Шаг 3</strong><br><span style="opacity:0.85;">Получаете результат в срок</span></div>
+                            </div>
+                            <div id="site-faqs" style="display:grid;gap:10px;"></div>
                         </div>
                     </div>
-                    <div class="site-section" id="demo-form-sec">
-                        <div class="site-sec-title" id="demo-form-title">Оставьте заявку — перезвоним за 10 минут</div>
-                        <form class="site-form-bar" onsubmit="triggerDemoAction(event)">
-                            <input type="text" placeholder="Ваше имя" required>
-                            <input type="tel" placeholder="+375 (29) 000-00-00" required>
-                            <button type="submit" class="mockup-cta" id="mockup-cta-2" style="background:#3b82f6;color:#fff;">Отправить</button>
-                        </form>
-                        <div class="demo-toast" id="demo-toast" style="display:none;"></div>
+
+                    <div class="sim-page" id="sim-page-contacts">
+                        <div class="site-section" style="border-top:none;">
+                            <div class="mockup-tag">Страница 4 из 4 • Связь и запись</div>
+                            <div class="site-sec-title" style="font-size:1.35rem;">Контакты и онлайн-запись</div>
+                            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-bottom:16px;">
+                                <div class="site-step-item"><strong>Адрес:</strong><br><span id="sim-address" style="opacity:0.85;">г. Минск, пр-т Независимости, 58</span></div>
+                                <div class="site-step-item"><strong>Режим работы:</strong><br><span id="sim-hours" style="opacity:0.85;">Ежедневно с 09:00 до 21:00</span></div>
+                            </div>
+                            <form class="site-form-bar" onsubmit="triggerDemoAction(event)">
+                                <select id="sim-picked-srv"><option>Консультация и расчёт</option></select>
+                                <input type="text" placeholder="Ваше имя" required>
+                                <input type="tel" placeholder="+375 (29) 000-00-00" required>
+                                <button type="submit" class="mockup-cta" id="mockup-cta-2" style="background:#3b82f6;color:#fff;">Записаться</button>
+                            </form>
+                            <div class="demo-toast" id="demo-toast" style="display:none;"></div>
+                        </div>
                     </div>
                 </div>
             </div>
             <div class="mockup-footer-cta">
-                <span style="font-size:0.9rem;color:var(--muted);">Запустим такой сайт на домене <strong>.by</strong> за 5–14 дней.</span>
+                <span style="font-size:0.9rem;color:var(--muted);">Запустим такой многостраничный сайт на домене <strong>.by</strong> за 5–14 дней.</span>
                 <a href="index.html#quiz" id="order-proto-top-btn" class="btn btn-primary" style="padding:9px 16px;font-size:0.9rem;">Заказать такой сайт →</a>
             </div>
         </section>
@@ -145,7 +176,7 @@
             <div class="section-header">
                 <div class="badge" style="margin-bottom:10px;">Полноразмерные примеры</div>
                 <h2>Флагманский многостраничный сайт и 3 лендинга</h2>
-                <p>Настоящие сверстанные страницы с рабочей логикой, фильтрами, калькуляторами и формами</p>
+                <p>Отдельные сверстанные проекты с рабочей логикой, фильтрами, калькуляторами и формами</p>
             </div>
             <div style="background:linear-gradient(135deg,rgba(245,158,11,0.16),#1e293b);border:1px solid #f59e0b;border-radius:16px;padding:24px;margin-bottom:18px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:18px;">
                 <div style="max-width:560px;">
@@ -178,17 +209,20 @@
             </div>
         </section>
     </main>
-<a href="https://t.me" target="_blank" rel="noopener noreferrer" onclick="if(typeof ym==='function')ym(114756114,'reachGoal','tg_click')" class="float-tg">Написать в Telegram</a>
+    <a href="https://t.me" target="_blank" rel="noopener noreferrer" onclick="if(typeof ym==='function')ym(114756114,'reachGoal','tg_click')" class="float-tg">Написать в Telegram</a>
     <footer>
         <div class="container">
             <div style="margin-bottom:6px;color:var(--text);font-weight:600;">ClearFeStudio — Разработка сайтов в Минске и РБ</div>
-            <div>Расчёт в BYN (НПД / договор) • <a href="offer.html" style="color:#60a5fa;text-decoration:none;font-weight:600;">Договор публичной оферты</a> • © 2026 ClearFeStudio</div>
+            <div>Оплата в BYN (НПД) • <a href="offer.html" style="color:#60a5fa;text-decoration:none;">Договор оферты</a> • <a href="privacy.html" style="color:#60a5fa;text-decoration:none;">Политика конфиденциальности</a> • © 2026 ClearFeStudio</div>
         </div>
     </footer>
     <script>
         var WORKER_URL = 'https://clearfe-' + 'leads.filgood09.workers.dev';
         var isGenerating = false;
         var toastTimer = null;
+        var baseDomain = 'https://vash-biznes.by';
+        var currentPage = 'home';
+        var pageSlugs = { home: '', services: '/uslugi', process: '/etapy', contacts: '/kontakty' };
 
         function translitToDomain(str) {
             var map = {'а':'a','б':'b','в':'v','г':'g','д':'d','е':'e','ё':'e','ж':'zh','з':'z','и':'i','й':'y','к':'k','л':'l','м':'m','н':'n','о':'o','п':'p','р':'r','с':'s','т':'t','у':'u','ф':'f','х':'h','ц':'ts','ч':'ch','ш':'sh','щ':'sch','ъ':'','ы':'y','ь':'','э':'e','ю':'yu','я':'ya'};
@@ -198,11 +232,30 @@
             return 'https://' + (res || 'vash-biznes') + '.by';
         }
 
+        function switchSimPage(page, preselectSrv) {
+            currentPage = page;
+            document.querySelectorAll('.sim-page').forEach(function(el) { el.classList.remove('active'); });
+            var target = document.getElementById('sim-page-' + page);
+            if (target) target.classList.add('active');
+
+            document.querySelectorAll('#site-nav-links .sim-nav-btn').forEach(function(btn) {
+                btn.classList.toggle('active', btn.getAttribute('data-page') === page);
+            });
+            document.getElementById('mockup-url').textContent = baseDomain + (pageSlugs[page] || '');
+
+            if (preselectSrv) {
+                var sel = document.getElementById('sim-picked-srv');
+                if (sel) sel.value = preselectSrv;
+            }
+            document.getElementById('mockup-body').scrollTop = 0;
+        }
+
         function updateLiveHeader() {
             var rawBrand = document.getElementById('custom-brand').value.trim();
             var rawPhone = document.getElementById('custom-phone').value.trim();
             var brand = rawBrand ? (rawBrand.charAt(0).toUpperCase() + rawBrand.slice(1)) : 'Ваш Бизнес';
-            document.getElementById('mockup-url').textContent = translitToDomain(brand);
+            baseDomain = translitToDomain(brand);
+            document.getElementById('mockup-url').textContent = baseDomain + (pageSlugs[currentPage] || '');
             document.getElementById('demo-logo').textContent = brand;
             document.getElementById('demo-phone').textContent = rawPhone || 'Минск • +375 (29) 000-00-00';
             var href = rawBrand ? ('index.html?niche=' + encodeURIComponent(brand) + '#quiz') : 'index.html#quiz';
@@ -231,8 +284,8 @@
 
             var btn = document.getElementById('ai-gen-btn');
             btn.disabled = true;
-            btn.textContent = '✨ ИИ собирает сайт...';
-            pill.textContent = '⏳ Нейросеть пишет тексты, офферы и цены в BYN...';
+            btn.textContent = '✨ ИИ собирает 4 страницы...';
+            pill.textContent = '⏳ Нейросеть создаёт 4 страницы сайта и цены в BYN...';
             pill.style.display = 'inline-block';
 
             fetch(WORKER_URL, {
@@ -240,54 +293,65 @@
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ action: 'generate', niche: brand, city: phone })
             })
-            .then(function(res) {
-                return res.text().then(function(raw) {
-                    try { return JSON.parse(raw); }
-                    catch (e) { throw new Error('HTTP ' + res.status + ': ' + raw.slice(0, 80)); }
-                });
-            })
+            .then(function(res) { return res.json(); })
             .then(function(data) {
-                if (!data.ok || !data.design) {
-                    throw new Error(data.error || 'Неверный ответ воркера');
-                }
+                if (!data.ok || !data.design) throw new Error(data.error || 'Ошибка ИИ');
                 var d = data.design;
+                var cardBg = d.cardBg || '#1e293b';
+                var btnBg = d.btnBg || '#3b82f6';
+                var btnColor = d.btnColor || '#fff';
+
                 document.getElementById('site-emoji').textContent = d.emoji || '⚡';
                 document.getElementById('mockup-tag').textContent = d.tag || phone;
                 document.getElementById('mockup-title').textContent = d.title || brand;
                 document.getElementById('mockup-desc').textContent = d.desc || '';
                 document.getElementById('mockup-cta').textContent = d.cta || 'Оставить заявку';
-                document.getElementById('mockup-cta-2').textContent = d.cta || 'Отправить';
-                if (d.menu && d.menu.length) {
-                    document.getElementById('site-nav-links').innerHTML = d.menu.map(function(m) { return '<span>' + m + '</span>'; }).join('');
-                }
-                if (d.cardTitle) document.getElementById('site-card-title').textContent = d.cardTitle;
-                if (d.stat1) document.getElementById('site-stat1').textContent = '✓ ' + d.stat1;
-                if (d.stat2) document.getElementById('site-stat2').textContent = '✓ ' + d.stat2;
-                if (d.formTitle) document.getElementById('demo-form-title').textContent = d.formTitle;
+                document.getElementById('mockup-cta-2').textContent = d.cta || 'Записаться';
+                document.getElementById('site-stat1').textContent = '✓ ' + (d.stat1 || 'Работаем по договору');
+                document.getElementById('site-stat2').textContent = '✓ ' + (d.stat2 || 'Фиксированная смета в BYN');
+                document.getElementById('sim-address').textContent = d.address || 'г. Минск, пр-т Независимости, 58';
+                document.getElementById('sim-hours').textContent = d.hours || 'Ежедневно с 09:00 до 21:00';
+
                 if (d.bg) document.getElementById('mockup-body').style.background = d.bg;
-                if (d.cardBg) document.getElementById('site-visual-card').style.background = d.cardBg;
-                if (d.btnBg) {
-                    document.getElementById('mockup-cta').style.background = d.btnBg;
-                    document.getElementById('mockup-cta-2').style.background = d.btnBg;
-                }
-                if (d.btnColor) {
-                    document.getElementById('mockup-cta').style.color = d.btnColor;
-                    document.getElementById('mockup-cta-2').style.color = d.btnColor;
-                }
+                document.getElementById('site-visual-card').style.background = cardBg;
+                document.getElementById('mockup-cta').style.background = btnBg;
+                document.getElementById('mockup-cta').style.color = btnColor;
+                document.getElementById('mockup-cta-2').style.background = btnBg;
+                document.getElementById('mockup-cta-2').style.color = btnColor;
+
                 if (d.services && d.services.length) {
-                    document.getElementById('demo-services').innerHTML = d.services.map(function(s) {
-                        return '<div class="demo-srv-card" style="background:' + (d.cardBg || '#1e293b') + '"><div class="demo-srv-name">' + s.name + '</div><div style="font-size:0.8rem;opacity:0.78;margin-bottom:6px;">' + (s.desc || '') + '</div><div class="demo-srv-price">' + s.price + '</div></div>';
+                    document.getElementById('demo-services-home').innerHTML = d.services.slice(0, 3).map(function(s) {
+                        return '<div class="demo-srv-card" style="background:' + cardBg + '"><div class="demo-srv-name">' + s.name + '</div><div style="font-size:0.8rem;opacity:0.78;margin-bottom:6px;">' + (s.desc || '') + '</div><div class="demo-srv-price">' + s.price + '</div></div>';
+                    }).join('');
+
+                    document.getElementById('demo-services-full').innerHTML = d.services.map(function(s) {
+                        var safeOpt = (s.name + ' (' + s.price + ')').replace(/'/g, '');
+                        return '<div class="demo-srv-card" style="background:' + cardBg + ';display:flex;flex-direction:column;justify-content:space-between;"><div><div class="demo-srv-name">' + s.name + '</div><div style="font-size:0.82rem;opacity:0.8;margin-bottom:8px;">' + (s.desc || '') + '</div><div class="demo-srv-price" style="margin-bottom:10px;">' + s.price + '</div></div><button type="button" class="mockup-cta" style="background:' + btnBg + ';color:' + btnColor + ';padding:8px 12px;font-size:0.82rem;" onclick="switchSimPage(\'contacts\',\'' + safeOpt + '\')">Выбрать →</button></div>';
+                    }).join('');
+
+                    document.getElementById('sim-picked-srv').innerHTML = d.services.map(function(s) {
+                        var label = s.name + ' (' + s.price + ')';
+                        return '<option value="' + label + '">' + label + '</option>';
                     }).join('');
                 }
+
                 if (d.steps && d.steps.length) {
                     document.getElementById('site-steps').innerHTML = d.steps.map(function(st, i) {
-                        return '<div class="site-step-item"><strong>Шаг ' + (i + 1) + '</strong><br><span style="opacity:0.85;">' + st + '</span></div>';
+                        return '<div class="site-step-item" style="background:' + cardBg + '"><strong>Шаг ' + (i + 1) + '</strong><br><span style="opacity:0.85;">' + st + '</span></div>';
                     }).join('');
                 }
-                pill.textContent = '✨ Уникальный прототип для «' + brand + '» готов';
+
+                if (d.faqs && d.faqs.length) {
+                    document.getElementById('site-faqs').innerHTML = d.faqs.map(function(f) {
+                        return '<div class="site-step-item" style="background:' + cardBg + '"><strong>❓ ' + f.name + '</strong><p style="margin-top:4px;opacity:0.85;">' + (f.desc || '') + '</p></div>';
+                    }).join('');
+                }
+
+                switchSimPage('home');
+                pill.textContent = '✨ 4-страничный сайт для «' + brand + '» готов — покликайте по вкладкам меню!';
             })
             .catch(function(err) {
-                pill.textContent = '⚠️ Ошибка воркера: ' + (err && err.message ? err.message : 'нет связи');
+                pill.textContent = '⚠️ Ошибка: ' + (err && err.message ? err.message : 'нет связи');
             })
             .finally(function() {
                 isGenerating = false;
@@ -314,33 +378,29 @@
                 light: { bg: '#f8fafc', card: '#e2e8f0', text: '#0f172a', btn: '#0f172a', btnText: '#fff' },
                 brand: { bg: '#1e1b4b', card: '#312e81', text: '#fff', btn: '#10b981', btnText: '#064e3b' }
             };
-            document.querySelectorAll('.color-dot').forEach(function(d) { d.classList.remove('active'); });
-            if (dot) dot.classList.add('active');
-            var t = m[k];
-            document.getElementById('mockup-body').style.background = t.bg;
-            document.getElementById('mockup-body').style.color = t.text;
-            document.getElementById('site-visual-card').style.background = t.card;
-            document.querySelectorAll('.demo-srv-card').forEach(function(c) { c.style.background = t.card; });
-            document.getElementById('mockup-cta').style.background = t.btn;
-            document.getElementById('mockup-cta').style.color = t.btnText;
-            document.getElementById('mockup-cta-2').style.background = t.btn;
-            document.getElementById('mockup-cta-2').style.color = t.btnText;
-        }
-
-        function triggerDemoAction(e) {
-            if (e) e.preventDefault();
-            var t = document.getElementById('demo-toast');
-            t.textContent = '✓ Тестовая заявка отправлена! На реальном сайте она сразу приходит вам в Telegram.';
-            t.style.display = 'block';
-            clearTimeout(toastTimer);
-            toastTimer = setTimeout(function() { t.style.display = 'none'; }, 3500);
-        }
-
-        var q = new URLSearchParams(window.location.search).get('niche');
-        if (q) {
-            document.getElementById('custom-brand').value = q;
-            generateWithAI();
-        }
-    </script>
-</body>
-</html>
+document.querySelectorAll('.color-dot').forEach(function(d) { d.classList.remove('active'); });
+if (dot) dot.classList.add('active');
+var t = m[k];
+document.getElementById('mockup-body').style.background = t.bg;
+document.getElementById('mockup-body').style.color = t.text;
+document.getElementById('site-visual-card').style.background = t.card;
+document.querySelectorAll('.demo-srv-card, .site-step-item').forEach(function(c) { c.style.background = t.card; });
+document.getElementById('mockup-cta').style.background = t.btn;
+document.getElementById('mockup-cta').style.color = t.btnText;
+document.getElementById('mockup-cta-2').style.background = t.btn;
+document.getElementById('mockup-cta-2').style.color = t.btnText;
+}
+function triggerDemoAction(e) {
+if (e) e.preventDefault();
+var srv = document.getElementById('sim-picked-srv').value;
+var t = document.getElementById('demo-toast');
+t.textContent = '✓ Демо-заявка («' + srv + '») отправлена! На реальном сайте она сразу прилетает вам в Telegram.';
+t.style.display = 'block';
+clearTimeout(toastTimer);
+toastTimer = setTimeout(function() { t.style.display = 'none'; }, 3800);
+}
+var q = new URLSearchParams(window.location.search).get('niche');
+if (q) {
+document.getElementById('custom-brand').value = q;
+generateWithAI();
+}
